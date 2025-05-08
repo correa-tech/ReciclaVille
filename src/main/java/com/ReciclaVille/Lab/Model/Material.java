@@ -26,6 +26,6 @@ public class Material {
     private BigDecimal percentualDeCompensacao;
 
     @OneToMany(mappedBy = "material")
-    private List<Declaracao> declaracao;
+    private List<ItemDeclaracao> itensDeclaracao;
 
 }

@@ -8,7 +8,7 @@ import java.math.BigDecimal;
 public class MaterialDTO {
 
     private Long id;
-    private String nome;
-    private BigDecimal percentualDeCompensacao;
+    private String name;
+    private BigDecimal CompensationPercentage;
 
 }

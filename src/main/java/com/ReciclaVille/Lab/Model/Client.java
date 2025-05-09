@@ -12,25 +12,25 @@ import java.util.List;
 @NoArgsConstructor
 @AllArgsConstructor
 @EqualsAndHashCode(of = "id")
-public class Cliente {
+public class Client {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
     @Column(nullable = false)
-    private String nome;
+    private String name;
 
     @Column(nullable = false, unique = true)
     private String cnpj;
 
     @Column(nullable = false)
-    private String atividadeEconomica;
+    private String economicActivity;
 
     @Column(nullable = false)
-    private String responsavel;
+    private String responsible;
 
     @OneToMany(mappedBy = "cliente")
-    private List<Declaracao> declaracoes;
+    private List<Statements> statements;
 
 }

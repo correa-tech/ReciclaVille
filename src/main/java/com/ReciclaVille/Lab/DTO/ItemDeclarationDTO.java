@@ -5,12 +5,12 @@ import lombok.Data;
 import java.math.BigDecimal;
 
 @Data
-public class ItemDeclaracaoDTO {
+public class ItemDeclarationDTO {
 
     private Long id;
     private Long materialId;
-    private String nomeMaterial;
-    private BigDecimal quantidade;
-    private BigDecimal valorTotal;
+    private String nameMaterial;
+    private BigDecimal amount;
+    private BigDecimal totalValue;
 
 }

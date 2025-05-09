@@ -12,7 +12,7 @@ import java.math.BigDecimal;
 @NoArgsConstructor
 @AllArgsConstructor
 @EqualsAndHashCode(of = "id")
-public class ItemDeclaracao {
+public class ItemDeclaration {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -20,16 +20,16 @@ public class ItemDeclaracao {
 
     @ManyToOne(optional = false)
     @JoinColumn(name = "declaracao_id")
-    private Declaracao declaracao;
+    private Statements statements;
 
     @ManyToOne(optional = false)
     @JoinColumn(name = "material_id")
     private Material material;
 
     @Column(nullable = false)
-    private BigDecimal quantidade;
+    private BigDecimal amount;
 
     @Column(nullable = false)
-    private BigDecimal valorTotal;
+    private BigDecimal totalValue;
 
 }

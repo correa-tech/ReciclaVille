@@ -20,12 +20,12 @@ public class Material {
     private Long id;
 
     @Column(nullable = false)
-    private String nome;
+    private String name;
 
     @Column(nullable = false)
-    private BigDecimal percentualDeCompensacao;
+    private BigDecimal CompensationPercentage;
 
     @OneToMany(mappedBy = "material")
-    private List<ItemDeclaracao> itensDeclaracao;
+    private List<ItemDeclaration> itemDeclarations;
 
 }

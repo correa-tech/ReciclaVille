@@ -3,10 +3,10 @@ package com.ReciclaVille.Lab.DTO;
 import lombok.Data;
 
 @Data
-public class ItemDeclaracaoCreateDTO {
+public class ItemDeclarationCreateDTO {
 
     private Long materialId;
-    private java.math.BigDecimal quantidade;
+    private java.math.BigDecimal amount;
 
 
 }

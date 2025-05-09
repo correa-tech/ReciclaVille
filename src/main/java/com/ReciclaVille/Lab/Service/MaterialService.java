@@ -21,37 +21,37 @@ public class MaterialService {
     private  MaterialRepository materialRepository;
 
 
-    public MaterialDTO salvar (MaterialDTO dto){
+    public MaterialDTO save (MaterialDTO dto){
         Material material = modelMapper.map(dto, Material.class);
-        Material salvo = materialRepository.save(material);
-        return modelMapper.map(salvo, MaterialDTO.class);
+        Material save = materialRepository.save(material);
+        return modelMapper.map(save, MaterialDTO.class);
     }
 
-    public List<MaterialDTO> consultarMaterial (){
+    public List<MaterialDTO> consultMaterial (){
         return materialRepository.findAll().stream()
                 .map(material -> modelMapper.map(material, MaterialDTO.class))
                 .collect(Collectors.toList());
     }
 
-    public MaterialDTO buscarPeloId (Long id){
+    public MaterialDTO findById (Long id){
         Material material = materialRepository.findById(id)
                 .orElseThrow(() -> new ResourceNotFoundException("Não há nenhuma resultado para esse ID"));
         return modelMapper.map(material, MaterialDTO.class);
     }
 
 
-    public MaterialDTO atualizar (Long id, MaterialDTO dto){
+    public MaterialDTO update (Long id, MaterialDTO dto){
 
         Material material = materialRepository.findById(id)
                 .orElseThrow(() -> new ResourceNotFoundException("Não há nenhuma resultado para esse ID"));
 
         modelMapper.map(dto, material);
-        Material materialAtualizado = materialRepository.save(material);
-        return modelMapper.map(materialAtualizado, MaterialDTO.class);
+        Material materialUpdated = materialRepository.save(material);
+        return modelMapper.map(materialUpdated, MaterialDTO.class);
     }
 
 
-    public void deletar (Long id){
+    public void delete (Long id){
         Material material = materialRepository.findById(id)
                 .orElseThrow(() -> new ResourceNotFoundException("Não há nenhuma resultado para esse ID"));
         materialRepository.deleteById(id);

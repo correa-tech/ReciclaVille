@@ -1,5 +1,4 @@
 package com.ReciclaVille.Lab.Model;
-
 import jakarta.persistence.*;
 import lombok.*;
 import java.math.BigDecimal;
@@ -13,7 +12,7 @@ import java.util.List;
 @NoArgsConstructor
 @AllArgsConstructor
 @EqualsAndHashCode(of = "id")
-public class Declaracao {
+public class Statements {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -21,24 +20,24 @@ public class Declaracao {
 
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "cliente_id", nullable = false)
-    private Cliente cliente;
+    private Client client;
 
     @Column(nullable = false)
-    private LocalDate dataDaDeclaracao;
+    private LocalDate declarationDate;
 
     @Column(nullable = false)
-    private LocalDate dataInicial;
+    private LocalDate startDate;
 
     @Column(nullable = false)
-    private LocalDate dataFinal;
+    private LocalDate endDate;
 
     @Column(nullable = false)
-    private BigDecimal totalDeMateriais;
+    private BigDecimal totalMaterials;
 
     @Column(nullable = false)
-    private BigDecimal totalDeCompensacao;
+    private BigDecimal totalCompensation;
 
     @OneToMany(mappedBy = "declaracao", cascade = CascadeType.ALL, orphanRemoval = true)
-    private List<ItemDeclaracao> itens;
+    private List<ItemDeclaration> items;
 
 }

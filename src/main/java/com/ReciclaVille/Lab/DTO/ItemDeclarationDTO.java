@@ -10,7 +10,7 @@ public class ItemDeclarationDTO {
     private Long id;
     private Long materialId;
     private String nameMaterial;
-    private BigDecimal amount;
+    private BigDecimal quantity;
     private BigDecimal totalValue;
 
 }

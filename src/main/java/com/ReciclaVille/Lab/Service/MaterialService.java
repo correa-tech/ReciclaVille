@@ -9,6 +9,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
+import java.util.Optional;
 import java.util.stream.Collectors;
 
 @Service
@@ -33,10 +34,9 @@ public class MaterialService {
                 .collect(Collectors.toList());
     }
 
-    public MaterialDTO findById (Long id){
-        Material material = materialRepository.findById(id)
-                .orElseThrow(() -> new ResourceNotFoundException("Não há nenhuma resultado para esse ID"));
-        return modelMapper.map(material, MaterialDTO.class);
+    public Optional<MaterialDTO> findById (Long id){
+        Optional<Material> material = materialRepository.findById(id);
+        return material.map(material1 -> modelMapper.map(material, MaterialDTO.class));
     }
 
 

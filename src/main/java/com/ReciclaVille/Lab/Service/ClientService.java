@@ -9,6 +9,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
+import java.util.Optional;
 import java.util.stream.Collectors;
 
 @Service
@@ -33,10 +34,9 @@ public class ClientService {
                 .collect(Collectors.toList());
     }
 
-    public ClientDTO findById (Long id){
-        Client client = clientRepository.findById(id)
-                .orElseThrow(() -> new ResourceNotFoundException("Cliente não Encontrado nesse ID: " + id));
-        return modelMapper.map(client, ClientDTO.class);
+    public Optional<ClientDTO> findById (Long id){
+        Optional<Client> client = clientRepository.findById(id);
+        return client.map(Client -> modelMapper.map(Client, ClientDTO.class));
     }
 
     public ClientDTO update (Long id, ClientDTO dto){

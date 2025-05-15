@@ -11,5 +11,4 @@ public class ClientDTO {
     private String cnpj;
     private String economicActivity;
     private String responsible;
-
 }

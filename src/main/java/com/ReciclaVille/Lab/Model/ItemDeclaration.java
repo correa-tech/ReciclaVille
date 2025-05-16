@@ -27,7 +27,7 @@ public class ItemDeclaration {
     private Material material;
 
     @Column(nullable = false)
-    private BigDecimal amount;
+    private BigDecimal quantity;
 
     @Column(nullable = false)
     private BigDecimal totalValue;

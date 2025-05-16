@@ -30,7 +30,7 @@ public class Client {
     @Column(nullable = false)
     private String responsible;
 
-    @OneToMany(mappedBy = "cliente")
+    @OneToMany(mappedBy = "client")
     private List<Statements> statements;
 
 }

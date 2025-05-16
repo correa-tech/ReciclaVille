@@ -6,7 +6,7 @@ import lombok.Data;
 public class ItemDeclarationCreateDTO {
 
     private Long materialId;
-    private java.math.BigDecimal amount;
+    private java.math.BigDecimal quantity;
 
 
 }

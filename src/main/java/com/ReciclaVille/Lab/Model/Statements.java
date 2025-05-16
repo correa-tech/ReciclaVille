@@ -19,7 +19,7 @@ public class Statements {
     private Long id;
 
     @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "cliente_id", nullable = false)
+    @JoinColumn(name = "client_id", nullable = false)
     private Client client;
 
     @Column(nullable = false)
@@ -37,7 +37,7 @@ public class Statements {
     @Column(nullable = false)
     private BigDecimal totalCompensation;
 
-    @OneToMany(mappedBy = "declaracao", cascade = CascadeType.ALL, orphanRemoval = true)
+    @OneToMany(mappedBy = "statements", cascade = CascadeType.ALL, orphanRemoval = true)
     private List<ItemDeclaration> items;
 
 }

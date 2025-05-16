@@ -15,7 +15,7 @@ public class StatementsDTO {
     private LocalDate declarationDate;
     private LocalDate startDate;
     private LocalDate endDate;
-    private BigDecimal totalOfMaterials;
+    private BigDecimal totalMaterials;
     private BigDecimal totalCompensation;
     private List<ItemDeclarationDTO> items;
 

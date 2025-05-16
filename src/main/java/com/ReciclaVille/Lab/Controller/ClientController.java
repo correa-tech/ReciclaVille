@@ -6,6 +6,7 @@ import com.ReciclaVille.Lab.Exception.ResourceNotFoundException;
 import com.ReciclaVille.Lab.Model.Client;
 import com.ReciclaVille.Lab.Repository.ClientRepository;
 import com.ReciclaVille.Lab.Service.ClientService;
+import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -28,7 +29,7 @@ public class ClientController {
     private ClientService clientService;
 
     @PostMapping
-    public ResponseEntity<ClientDTO> createClient (@RequestBody @Validated ClientDTO ClientDTO){
+    public ResponseEntity<ClientDTO> createClient (@RequestBody @Valid ClientDTO ClientDTO) throws Exception {
         ClientDTO dto = clientService.saveClient(ClientDTO);
         return ResponseEntity.status(HttpStatus.CREATED).body(dto);
     }

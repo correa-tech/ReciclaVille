@@ -43,6 +43,7 @@ public class DeclarationService {
 
     @Transactional
     public StatementsDTO create(CreateDTODeclaration dto) {
+
         // Validação: início não pode ser após o fim
         if (dto.getStartDate().isAfter(dto.getEndDate())) {
             throw new IllegalArgumentException("A data de início não pode ser após a data de fim.");

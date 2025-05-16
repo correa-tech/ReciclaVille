@@ -4,6 +4,7 @@ import com.ReciclaVille.Lab.DTO.ClientDTO;
 import com.ReciclaVille.Lab.Exception.ResourceNotFoundException;
 import com.ReciclaVille.Lab.Model.Client;
 import com.ReciclaVille.Lab.Repository.ClientRepository;
+import org.aspectj.weaver.ast.Or;
 import org.modelmapper.ModelMapper;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
@@ -22,8 +23,17 @@ public class ClientService {
     private ClientRepository clientRepository;
 
 
-    public ClientDTO saveClient (ClientDTO dto){
+    public ClientDTO saveClient (ClientDTO dto) throws Exception {
         Client client = modelMapper.map(dto, Client.class);
+
+        if (client.getCnpj() != null){
+            Boolean cnpjExiste = clientRepository.findByCnpj(client.getCnpj()).isPresent();
+
+            if (cnpjExiste){
+                throw new IllegalArgumentException("Já existe um cliente com esse cnpj");
+            }
+        }
+
         Client save = clientRepository.save(client);
         return modelMapper.map(save, ClientDTO.class);
     }

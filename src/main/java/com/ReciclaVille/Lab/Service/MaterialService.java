@@ -36,7 +36,7 @@ public class MaterialService {
 
     public Optional<MaterialDTO> findById (Long id){
         Optional<Material> material = materialRepository.findById(id);
-        return material.map(material1 -> modelMapper.map(material, MaterialDTO.class));
+        return material.map(m -> modelMapper.map(material, MaterialDTO.class));
     }
 
 

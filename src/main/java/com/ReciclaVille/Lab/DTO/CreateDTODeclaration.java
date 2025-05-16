@@ -9,7 +9,6 @@ import java.util.List;
 public class CreateDTODeclaration {
 
     private Long clientId;
-    private LocalDate declarationDate;
     private LocalDate startDate;
     private LocalDate endDate;
     private List<ItemDeclarationCreateDTO> items;

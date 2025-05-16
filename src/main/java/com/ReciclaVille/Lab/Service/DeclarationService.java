@@ -20,6 +20,7 @@ import org.springframework.stereotype.Service;
 import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.util.List;
+import java.util.Optional;
 import java.util.stream.Collectors;
 
 @Service
@@ -38,27 +39,35 @@ public class DeclarationService {
     private ClientRepository clientRepository;
 
     @Autowired
-    private ItemDeclarationRepository itemDeclarationRepository;  // Novo repositório para salvar os itens
+    private ItemDeclarationRepository itemDeclarationRepository;
 
     @Transactional
     public StatementsDTO create(CreateDTODeclaration dto) {
-
-        if (dto.getDeclarationDate().isAfter(LocalDate.now())) {
-            throw new IllegalArgumentException("A data não pode ser futura");
+        // Validação: início não pode ser após o fim
+        if (dto.getStartDate().isAfter(dto.getEndDate())) {
+            throw new IllegalArgumentException("A data de início não pode ser após a data de fim.");
         }
 
+        // Validação: deve conter ao menos um item
+        if (dto.getItems() == null || dto.getItems().isEmpty()) {
+            throw new IllegalArgumentException("A declaração deve conter ao menos um item.");
+        }
+
+        // Busca do cliente
         Client client = clientRepository.findById(dto.getClientId())
                 .orElseThrow(() -> new EntityNotFoundException("Cliente não encontrado."));
 
+        // Criação da declaração
         Statements statements = new Statements();
         statements.setClient(client);
-        statements.setDeclarationDate(dto.getDeclarationDate());
+        statements.setDeclarationDate(LocalDate.now()); // Data definida automaticamente
         statements.setStartDate(dto.getStartDate());
         statements.setEndDate(dto.getEndDate());
 
+        // Criação dos itens
         List<ItemDeclaration> items = dto.getItems().stream().map(itemDTO -> {
             Material material = materialRepository.findById(itemDTO.getMaterialId())
-                    .orElseThrow(() -> new EntityNotFoundException("Material não encontrado"));
+                    .orElseThrow(() -> new EntityNotFoundException("Material não encontrado."));
 
             ItemDeclaration item = new ItemDeclaration();
             item.setMaterial(material);
@@ -69,6 +78,7 @@ public class DeclarationService {
             return item;
         }).toList();
 
+        // Cálculos de totais
         BigDecimal totalMaterials = items.stream()
                 .map(ItemDeclaration::getQuantity)
                 .reduce(BigDecimal.ZERO, BigDecimal::add);
@@ -77,38 +87,38 @@ public class DeclarationService {
                 .map(ItemDeclaration::getTotalValue)
                 .reduce(BigDecimal.ZERO, BigDecimal::add);
 
+        // Finaliza a declaração
         statements.setItems(items);
         statements.setTotalMaterials(totalMaterials);
         statements.setTotalCompensation(totalCompensation);
 
+        // Salva no banco
         Statements saved = declarationRepository.save(statements);
 
-        // Garante carregamento completo antes de mapear
+        // Busca novamente para garantir que os itens estejam carregados
         Statements full = declarationRepository.findById(saved.getId())
-                .orElseThrow(() -> new EntityNotFoundException("Erro ao carregar declaração completa"));
+                .orElseThrow(() -> new EntityNotFoundException("Erro ao carregar declaração completa."));
 
         return modelMapper.map(full, StatementsDTO.class);
     }
 
-
-    // Listagem de todas as declarações
+    // Listar todas as declarações
     public List<StatementsDTO> listAllDeclaration() {
         return declarationRepository.findAll().stream()
                 .map(statements -> modelMapper.map(statements, StatementsDTO.class))
                 .collect(Collectors.toList());
     }
 
-    // Busca por ID
-    public StatementsDTO findById(Long id) {
-        Statements statements = declarationRepository.findById(id)
-                .orElseThrow(() -> new ResourceNotFoundException("Recurso não encontrado nesse ID"));
-        return modelMapper.map(statements, StatementsDTO.class);
+    // Buscar por ID
+    public Optional<StatementsDTO> findById(Long id) {
+        return declarationRepository.findById(id)
+                .map(statements -> modelMapper.map(statements, StatementsDTO.class));
     }
 
-    // Exclusão de declaração
+    // Excluir por ID
     public void delete(Long id) {
         Statements statements = declarationRepository.findById(id)
-                .orElseThrow(() -> new ResourceNotFoundException("Recurso não encontrado nesse ID"));
+                .orElseThrow(() -> new ResourceNotFoundException("Recurso não encontrado nesse ID."));
         declarationRepository.deleteById(id);
     }
 }

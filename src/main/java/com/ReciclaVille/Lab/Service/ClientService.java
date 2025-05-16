@@ -50,6 +50,7 @@ public class ClientService {
 
     public void delete(Long id){
         Client client = clientRepository.findById(id)
+
                 .orElseThrow(() -> new ResourceNotFoundException("Cliente não Encontrado o ID: " + id));
         clientRepository.delete(client);
     }

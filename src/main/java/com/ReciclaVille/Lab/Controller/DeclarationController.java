@@ -6,6 +6,7 @@ import com.ReciclaVille.Lab.DTO.StatementsDTO;
 import com.ReciclaVille.Lab.Exception.ResourceNotFoundException;
 import com.ReciclaVille.Lab.Model.Statements;
 import com.ReciclaVille.Lab.Service.DeclarationService;
+import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -24,7 +25,7 @@ public class DeclarationController {
     private DeclarationService declarationService;
 
     @PostMapping
-    public ResponseEntity<StatementsDTO> createDeclaration (@RequestBody @Validated CreateDTODeclaration dtoDeclaration){
+    public ResponseEntity<StatementsDTO> createDeclaration (@RequestBody @Valid CreateDTODeclaration dtoDeclaration){
         StatementsDTO dto = declarationService.create(dtoDeclaration);
         return ResponseEntity.status(HttpStatus.CREATED).body(dto);
     }

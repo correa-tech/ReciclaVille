@@ -5,6 +5,7 @@ import com.ReciclaVille.Lab.DTO.ClientDTO;
 import com.ReciclaVille.Lab.DTO.MaterialDTO;
 import com.ReciclaVille.Lab.Exception.ResourceNotFoundException;
 import com.ReciclaVille.Lab.Service.MaterialService;
+import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -23,7 +24,7 @@ public class MaterialController {
     private MaterialService materialService;
 
     @PostMapping
-    public ResponseEntity<MaterialDTO> createMaterial(@RequestBody @Validated MaterialDTO dto){
+    public ResponseEntity<MaterialDTO> createMaterial(@RequestBody @Valid MaterialDTO dto){
         MaterialDTO materialDTO = materialService.save(dto);
         return ResponseEntity.status(HttpStatus.CREATED).body(materialDTO);
 

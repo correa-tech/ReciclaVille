@@ -15,6 +15,6 @@ public class MaterialDTO {
     private String name;
 
     @DecimalMin(value = "0.01", message = "A quantidade deve ser maior que zero.")
-    private BigDecimal CompensationPercentage;
+    private BigDecimal compensationPercentage;
 
 }

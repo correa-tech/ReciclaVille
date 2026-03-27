@@ -11,7 +11,6 @@ import com.ReciclaVille.Lab.Repository.ClientRepository;
 import com.ReciclaVille.Lab.Repository.DeclarationRepository;
 import com.ReciclaVille.Lab.Repository.ItemDeclarationRepository;
 import com.ReciclaVille.Lab.Repository.MaterialRepository;
-import jakarta.persistence.EntityNotFoundException;
 import jakarta.transaction.Transactional;
 import org.modelmapper.ModelMapper;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -56,7 +55,7 @@ public class DeclarationService {
 
         // Busca do cliente
         Client client = clientRepository.findById(dto.getClientId())
-                .orElseThrow(() -> new EntityNotFoundException("Cliente não encontrado."));
+                .orElseThrow(() -> new ResourceNotFoundException("Cliente não encontrado."));
 
         // Criação da declaração
         Statements statements = new Statements();
@@ -68,7 +67,7 @@ public class DeclarationService {
         // Criação dos itens
         List<ItemDeclaration> items = dto.getItems().stream().map(itemDTO -> {
             Material material = materialRepository.findById(itemDTO.getMaterialId())
-                    .orElseThrow(() -> new EntityNotFoundException("Material não encontrado."));
+                    .orElseThrow(() -> new ResourceNotFoundException("Material não encontrado."));
 
             ItemDeclaration item = new ItemDeclaration();
             item.setMaterial(material);
@@ -98,7 +97,7 @@ public class DeclarationService {
 
         // Busca novamente para garantir que os itens estejam carregados
         Statements full = declarationRepository.findById(saved.getId())
-                .orElseThrow(() -> new EntityNotFoundException("Erro ao carregar declaração completa."));
+                .orElseThrow(() -> new ResourceNotFoundException("Erro ao carregar declaração completa."));
 
         return modelMapper.map(full, StatementsDTO.class);
     }

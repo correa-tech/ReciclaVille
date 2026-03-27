@@ -23,7 +23,7 @@ public class Material {
     private String name;
 
     @Column(nullable = false)
-    private BigDecimal CompensationPercentage;
+    private BigDecimal compensationPercentage;
 
     @OneToMany(mappedBy = "material")
     private List<ItemDeclaration> itemDeclarations;

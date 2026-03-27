@@ -4,7 +4,6 @@ import com.ReciclaVille.Lab.DTO.ClientDTO;
 import com.ReciclaVille.Lab.Exception.ResourceNotFoundException;
 import com.ReciclaVille.Lab.Model.Client;
 import com.ReciclaVille.Lab.Repository.ClientRepository;
-import org.aspectj.weaver.ast.Or;
 import org.modelmapper.ModelMapper;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
@@ -49,11 +48,15 @@ public class ClientService {
         return client.map(Client -> modelMapper.map(Client, ClientDTO.class));
     }
 
-    public ClientDTO update (Long id, ClientDTO dto){
+    public ClientDTO update(Long id, ClientDTO dto) {
         Client client = clientRepository.findById(id)
                 .orElseThrow(() -> new ResourceNotFoundException("Cliente não Encontrado o ID: " + id));
 
-        modelMapper.map(dto, client);
+        if (dto.getName() != null) client.setName(dto.getName());
+        if (dto.getCnpj() != null) client.setCnpj(dto.getCnpj());
+        if (dto.getEconomicActivity() != null) client.setEconomicActivity(dto.getEconomicActivity());
+        if (dto.getResponsible() != null) client.setResponsible(dto.getResponsible());
+
         Client updatedClient = clientRepository.save(client);
         return modelMapper.map(updatedClient, ClientDTO.class);
     }
